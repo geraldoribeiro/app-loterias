@@ -6,7 +6,7 @@
    sorteio e já ficam guardados no localStorage por concurso.
    ========================================================================== */
 
-var CACHE = 'resultados-loterias-v1';
+var CACHE = 'resultados-loterias-v2';
 var CASCA = [
   './',
   './index.html',
@@ -15,7 +15,8 @@ var CASCA = [
   './manifest.json',
   './icones/icone.svg',
   './icones/icone-192.png',
-  './icones/icone-512.png'
+  './icones/icone-512.png',
+  './icones/icone-maskable-512.png'
 ];
 
 self.addEventListener('install', function (evento) {

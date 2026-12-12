@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#111111"/>
-  <g font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="bold" text-anchor="middle">
-    <circle cx="184" cy="184" r="66" fill="#209869"/>
-    <text x="184" y="205" fill="#FFFFFF">7</text>
-    <circle cx="328" cy="184" r="66" fill="#930089"/>
-    <text x="328" y="205" fill="#FFFFFF">23</text>
-    <circle cx="184" cy="328" r="66" fill="#260085"/>
-    <text x="184" y="349" fill="#FFFFFF">41</text>
-    <circle cx="328" cy="328" r="66" fill="#F78100"/>
-    <text x="328" y="349" fill="#FFFFFF">58</text>
+  <rect width="512" height="512" fill="#0B3D2E"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="bold" text-anchor="middle" fill="#FFFFFF">
+    <circle cx="136" cy="136" r="112" fill="#209869"/>
+    <text x="136" y="170">7</text>
+    <circle cx="376" cy="136" r="112" fill="#930089"/>
+    <text x="376" y="170">23</text>
+    <circle cx="136" cy="376" r="112" fill="#260085"/>
+    <text x="136" y="410">41</text>
+    <circle cx="376" cy="376" r="112" fill="#F78100"/>
+    <text x="376" y="410">58</text>
   </g>
 </svg>

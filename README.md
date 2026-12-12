@@ -19,8 +19,8 @@ qualquer app da Play Store.
 | `app.js` | Busca o resultado nas duas fontes, guarda no celular, desenha as bolinhas |
 | `manifest.json` | Nome do app, ícone, `display: standalone`, `orientation: portrait` |
 | `sw.js` | Service worker: guarda a casca do app para ele abrir sem internet |
-| `icones/` | `icone.svg` + `icone-192.png` + `icone-512.png` (o `.png` é gerado pelo `gerar-icones.ps1`) |
-| `gerar-icones.ps1` | Roda no PowerShell e regrava os dois PNGs a partir da mesma geometria do SVG |
+| `icones/` | `icone-192.png` + `icone-512.png` + `icone-maskable-512.png` + `icone.svg` (o `.svg` é só o favicon do navegador; o Android não sabe ler SVG e por isso não está no `manifest.json`) |
+| `gerar-icones.ps1` | Roda no PowerShell e regrava os três PNGs a partir da tabela de desenhos no começo do arquivo |
 | `sondas/` | As medições que sustentam este README: scripts de prova (`*.js`) e a saída de cada corrida (`stdout-*.txt`) |
 
 Para mudar o app inteiro você só mexe nesses arquivos. Não há `npm`, `node_modules`
@@ -84,6 +84,11 @@ a segunda abertura já vem nova.
 2. Toque nos **três pontinhos** no canto superior direito.
 3. Toque em **Adicionar à tela principal** (em algumas versões: **Instalar aplicativo**).
 4. Confirme. Vai aparecer o ícone **Loterias** junto dos outros apps.
+
+**Se os três pontinhos oferecerem só "Adicionar atalho"**, você não está no Chrome de
+verdade: link aberto de dentro do WhatsApp, do Instagram ou do Facebook abre num
+navegador emprestado que não instala nada. Copie o endereço, abra o Chrome, cole na
+barra de cima e vá por ele — aí o menu traz a opção de instalar.
 
 Abrindo por esse ícone o site entra **em tela cheia**, sem a barra do navegador —
 é o `"display": "standalone"` do `manifest.json` junto da
