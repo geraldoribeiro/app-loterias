@@ -15,7 +15,7 @@ qualquer app da Play Store.
 | Arquivo | Para que serve |
 |---|---|
 | `index.html` | As duas telas (menu e sorteio) e as `<meta>` que fazem o Chrome abrir em tela cheia |
-| `style.css` | Letra grande, botões de no mínimo 48 px, bolinhas de 56 px, cores de cada jogo |
+| `style.css` | Letra grande, botões de no mínimo 48 px, bolinhas de 56 px (48 px nos 320 px de largura, onde cinco colunas não caberiam), cores de cada jogo |
 | `app.js` | Busca o resultado nas duas fontes, guarda no celular, desenha as bolinhas |
 | `manifest.json` | Nome do app, ícone, `display: standalone`, `orientation: portrait` |
 | `sw.js` | Service worker: guarda a casca do app para ele abrir sem internet |

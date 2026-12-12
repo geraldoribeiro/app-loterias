@@ -1,6 +1,9 @@
 /* ==========================================================================
    RESULTADOS LOTERIAS — mobile-first, letra grande, alto contraste
-   Alvos de toque: nunca menos de 48 px. Bolinhas: nunca menos de 56 px.
+   Alvos de toque: nunca menos de 48 px. Bolinhas: 56 px quando a fileira cabe;
+   a 320 px cinco colunas pedem 316 contra os 292 livres, então ali elas encolhem
+   para 48 px (medido 12/12/2026) em vez de sair da tela. Bolinha não é alvo de
+   toque: é leitura do número, e número cortado não se lê.
    ========================================================================== */
 
 * { box-sizing: border-box; }
@@ -283,6 +286,12 @@ body {
   text-transform: uppercase;
 }
 
+/* A coluna é minmax(0, bolha), não bolha crua: cabendo, cada bolinha tem o tamanho
+   de sempre; não cabendo, ela encolhe junto em vez de atravessar a tela. Medido em
+   12/12/2026 no site publicado: a 320 px com barra vertical, o espaço era de 305 px
+   e cinco fileiras de 56 px com 9 px de vão pediam 316 — as três bolinhas da direita
+   desenhavam de x 255 a x 311, fora da tela. Com repeat(5, 56px) a grade não tem para
+   onde encolher. */
 .bolas {
   --bolha: 56px;
   display: grid;
@@ -291,14 +300,18 @@ body {
   margin: 0 0 6px;
 }
 
-.bolas.c2 { grid-template-columns: repeat(2, var(--bolha)); }
-.bolas.c5 { grid-template-columns: repeat(5, var(--bolha)); }
-.bolas.c6 { grid-template-columns: repeat(3, var(--bolha)); }
-.bolas.c7 { grid-template-columns: repeat(4, var(--bolha)); }
+.bolas.c2 { grid-template-columns: repeat(2, minmax(0, var(--bolha))); }
+.bolas.c5 { grid-template-columns: repeat(5, minmax(0, var(--bolha))); }
+.bolas.c6 { grid-template-columns: repeat(3, minmax(0, var(--bolha))); }
+.bolas.c7 { grid-template-columns: repeat(4, minmax(0, var(--bolha))); }
 
+/* Largura é a da coluna e a altura vem dela pelo aspect-ratio: o círculo continua
+   redondo em qualquer tamanho de bolinha (com altura fixa, encolher a largura fazia
+   oval). */
 .bola {
-  width: var(--bolha);
-  height: var(--bolha);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -435,11 +448,11 @@ button:focus-visible {
 }
 @media (min-width: 460px) {
   .bolas { --bolha: 64px; }
-  .bolas.c6 { grid-template-columns: repeat(6, var(--bolha)); }
+  .bolas.c6 { grid-template-columns: repeat(6, minmax(0, var(--bolha))); }
   .valor-card { font-size: 30px; }
   .dia-semana { font-size: 21px; }
 }
-@media (min-width: 560px) { .bolas.c7 { grid-template-columns: repeat(7, var(--bolha)); } }
+@media (min-width: 560px) { .bolas.c7 { grid-template-columns: repeat(7, minmax(0, var(--bolha))); } }
 
 /* Aparelho estreito (320 px): os dois cards continuam lado a lado, mas a data
    de dez caracteres precisa caber sem quebrar em duas linhas nem estourar.

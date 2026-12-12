@@ -472,6 +472,15 @@ function mostrar(dados, origem, mensagem) {
   if (dados.time) blocos.push(blocoDestaque('TIME DO CORAÇÃO', dados.time));
 
   telas.palco.replaceChildren.apply(telas.palco, blocos);
+
+  /* O nome se mede DEPOIS de o resultado estar na tela, e não só na abertura da
+     faixa: as bolinhas é que decidem se a página passa de uma tela e ganha barra
+     vertical — e no computador a barra come 15 px da largura. Medido em 12/12/2026
+     no site publicado, a 384 px: com o palco carregado, "TIMEMANIA" a 30 px pedia
+     191 px num espaço de 176 e quebrava em duas fileiras, enquanto a conta feita com
+     o palco vazio dizia que cabia. A função limpa a letra antes de medir, então aqui
+     ela tanto cresce quanto encolhe conforme o conteúdo. */
+  ajustaNomeJogo();
 }
 
 function mostrarErro() {
