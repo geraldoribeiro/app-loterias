@@ -21,7 +21,7 @@ qualquer app da Play Store.
 | `sw.js` | Service worker: guarda a casca do app para ele abrir sem internet |
 | `icones/` | `icone-192.png` + `icone-512.png` + `icone-maskable-512.png` + `icone.svg` (o `.svg` é só o favicon do navegador; o Android não sabe ler SVG e por isso não está no `manifest.json`) |
 | `gerar-icones.ps1` | Roda no PowerShell e regrava os três PNGs a partir da tabela de desenhos no começo do arquivo |
-| `sondas/` | As medições que sustentam este README: scripts de prova (`*.js`) e a saída de cada corrida (`stdout-*.txt`) |
+| `sondas/` | As medições que sustentam este README: scripts de prova (`*.js`, `*.ps1`) e a saída de cada corrida (`stdout-*.txt`, `previa-icone.png`) |
 
 Para mudar o app inteiro você só mexe nesses arquivos. Não há `npm`, `node_modules`
 nem etapa de build — os scripts da pasta `sondas` rodam com o Node que já está no
@@ -96,6 +96,21 @@ Abrindo por esse ícone o site entra **em tela cheia**, sem a barra do navegador
 
 iPhone funciona parecido: abra no **Safari**, toque no botão **Compartilhar** e depois
 em **Adicionar à Tela de Início**.
+
+### Por que o ícone tem duas versões PNG
+
+O lançador do Android **recorta** o ícone em círculo (ou em quadrado arredondado):
+ele pega o arquivo e joga fora o que passa da forma. Com `icone-512.png` sozinho, as
+quatro bolinhas encostam na borda e o recorte corta o miolo delas. Medido em
+`sondas/previa-icone.png` (o `previa-icone.ps1` desenha os dois arquivos a 48 px e a
+108 px, quadrados e recortados): no círculo de 108 a bolinha do **7** e a do **58**
+saem mordidas.
+
+Por isso existe `icone-maskable-512.png`: as mesmas quatro peças puxadas para dentro,
+com folga para o recorte. O `manifest.json` declara os dois com `purpose` diferente —
+`any` para quem desenha o quadrado inteiro, `maskable` para quem recorta — e o Android
+escolhe sozinho qual usar. **O SVG não está no manifest** de propósito: lançador do
+Android não rasteriza SVG, e uma entrada dessas faz o ícone cair no genérico.
 
 ---
 
