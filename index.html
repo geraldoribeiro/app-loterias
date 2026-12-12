@@ -21,8 +21,20 @@
 </head>
 <body>
 
-<header class="topo">
+<header class="topo" id="topo-home">
   <h1 class="marca">RESULTADOS LOTERIAS</h1>
+</header>
+
+<!-- A faixa do jogo fica FORA do <main> de propósito: ela precisa encostar nas
+     duas bordas da tela e levar a área de status do celular. Duas barras de
+     título empilhadas (a preta + a colorida) é emaranhado, então a preta se
+     esconde enquanto o detalhe está aberto. -->
+<header class="faixa-jogo" id="faixa-jogo" hidden>
+  <button type="button" class="botao-voltar" id="btn-voltar">&#8592; VOLTAR</button>
+  <div class="titulo-jogo">
+    <h2 class="nome-jogo" id="nome-jogo"></h2>
+    <p class="subtitulo-jogo" id="subtitulo-fonte"></p>
+  </div>
 </header>
 
 <main class="conteudo">
@@ -35,13 +47,16 @@
 
   <!-- TELA 2 -->
   <section id="tela-jogo" hidden aria-labelledby="nome-jogo">
-    <button type="button" class="botao-voltar" id="btn-voltar">&#8592; VOLTAR</button>
-
-    <h2 class="nome-jogo" id="nome-jogo"></h2>
-
-    <div class="cabecalho-concurso">
-      <p class="numero-concurso" id="numero-concurso"></p>
-      <p class="data-concurso" id="data-concurso"></p>
+    <div class="cartoes-concurso">
+      <div class="card-concurso">
+        <p class="rotulo-card">NÚMERO DO CONCURSO</p>
+        <p class="valor-card" id="numero-concurso"></p>
+      </div>
+      <div class="card-concurso">
+        <p class="rotulo-card">DATA DO SORTEIO</p>
+        <p class="valor-card" id="data-concurso"></p>
+        <p class="dia-semana" id="dia-semana"></p>
+      </div>
     </div>
 
     <div class="fila-setas">
@@ -52,6 +67,15 @@
     <p class="aviso" id="aviso-estado" role="status" aria-live="polite" hidden></p>
 
     <div id="palco"></div>
+
+    <footer class="rodape-jogo">
+      <div class="linha-status">
+        <p class="status" id="rodape-status"></p>
+        <button type="button" class="botao-atualizar" id="btn-atualizar" title="Buscar o sorteio mais recente">&#10227; ATUALIZAR</button>
+      </div>
+      <p class="orgao" id="rodape-orgao"></p>
+      <p class="metadados" id="rodape-versao"></p>
+    </footer>
   </section>
 
 </main>

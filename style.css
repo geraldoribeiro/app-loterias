@@ -73,55 +73,112 @@ body {
 
 .cartao:active { transform: scale(.985); }
 
-/* ---------- TELA 2: detalhes ---------- */
+/* ---------- TELA 2: faixa do jogo ---------- */
+/* --cor, --cor-texto e --cor-suave vêm do app.js (cores do jogo + texto com
+   contraste conferido), então um único desenho serve as nove modalidades. */
+.faixa-jogo {
+  background: var(--cor, #111111);
+  color: var(--cor-texto, #ffffff);
+  padding: calc(12px + env(safe-area-inset-top)) 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topo[hidden], .faixa-jogo[hidden] { display: none; }
+
 .botao-voltar {
-  min-height: 54px;
-  padding: 0 22px;
-  border: 3px solid #111111;
-  border-radius: 16px;
-  background: #ffffff;
-  color: #111111;
-  font-size: 21px;
+  flex: none;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 3px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: .6px;
+  letter-spacing: .5px;
   text-transform: uppercase;
   cursor: pointer;
 }
 
-.botao-voltar:active { background: #ededed; }
+.botao-voltar:active { background: var(--cor-suave, rgba(0, 0, 0, .12)); }
+
+.titulo-jogo { flex: 1 1 auto; min-width: 0; }
 
 .nome-jogo {
-  margin: 18px 0 4px;
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-
-.cabecalho-concurso {
-  border-radius: 16px;
-  background: #111111;
-  color: #ffffff;
-  padding: 14px 18px;
-  margin: 14px 0 16px;
-}
-
-.numero-concurso {
   margin: 0;
   font-size: 30px;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
+  line-height: 1.1;
+  /* O app.js desce a letra até o nome caber numa linha. Se mesmo no piso não
+     couber, a palavra parte com hífen da língua — "anywhere" quebrava em qualquer
+     letra e era isso que deixava o órfão "LOTOMANI / A" na faixa. */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
-.data-concurso {
-  margin: 6px 0 0;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: .8px;
+.subtitulo-jogo {
+  margin: 3px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
+  color: inherit;
 }
+
+/* ---------- TELA 2: os dois cards ---------- */
+.cartoes-concurso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0 18px;
+}
+
+.card-concurso {
+  min-width: 0;
+  border: 3px solid var(--cor, #111111);
+  border-radius: 16px;
+  background: var(--cor-suave, #f2f2f2);
+  padding: 12px 12px 14px;
+}
+
+.rotulo-card {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: #3a3a3a;
+}
+
+/* 23 px com espaçamento zero: medido, a data de dez caracteres pede 125 px e o
+   card entrega 130 na tela de 360 — com 28 px (157) ela quebrava em duas linhas. */
+.valor-card {
+  margin: 8px 0 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+/* Pedida dele: 15% a 20% maior que o rascunho (16 px) → 19 px no largo. */
+.dia-semana {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111111;
+}
+
+.dia-semana:empty { display: none; }
 
 /* ---------- Navegação entre concursos ---------- */
 .fila-setas {
@@ -135,8 +192,8 @@ body {
   min-height: 62px;
   border: 0;
   border-radius: 16px;
-  background: #111111;
-  color: #ffffff;
+  background: var(--cor, #111111);
+  color: var(--cor-texto, #ffffff);
   font-size: 19px;
   font-weight: 800;
   letter-spacing: .6px;
@@ -144,11 +201,14 @@ body {
   cursor: pointer;
 }
 
-.seta:active { background: #333333; }
+.seta:active { filter: brightness(.82); }
 
 .seta[disabled] {
   background: #d4d4d4;
-  color: #7a7a7a;
+  /* O cinza do texto tem de se ler: #7a7a7a sobre #d4d4d4 dá 2,90:1, abaixo até
+     do 3:1 pedido a letra grande. #5a5a5a fecha em 4,65:1 e continua parecendo
+     um botão apagado porque o fundo dele é o cinza, não a cor do jogo. */
+  color: #5a5a5a;
   cursor: not-allowed;
 }
 
@@ -247,6 +307,8 @@ body {
   font-weight: 800;
   letter-spacing: .5px;
   font-variant-numeric: tabular-nums;
+  background: var(--cor, #111111);
+  color: var(--cor-texto, #ffffff);
 }
 
 /* Super Sete: número com o nome da coluna em cima */
@@ -269,7 +331,7 @@ body {
 .destaque {
   margin-top: 24px;
   border-radius: 16px;
-  border: 4px solid currentColor;
+  border: 4px solid var(--cor, #111111);
   padding: 16px 18px;
   text-align: center;
 }
@@ -292,6 +354,73 @@ body {
   color: #111111;
 }
 
+/* ---------- TELA 2: rodapé informativo ---------- */
+.rodape-jogo {
+  margin-top: 28px;
+  padding: 16px 14px 4px;
+  border-top: 3px solid #e4e4e4;
+}
+
+.linha-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: #146B3A;
+}
+
+.status.neutro { color: #3a3a3a; }
+.status:empty { display: none; }
+
+/* Botão-palavra, nunca só o glifo: quem usa o celular precisa ler o que é. */
+.botao-atualizar {
+  flex: none;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 3px solid var(--cor, #111111);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.botao-atualizar:active { background: var(--cor-suave, #f2f2f2); }
+
+.orgao {
+  margin: 12px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: #3a3a3a;
+}
+
+.metadados {
+  margin: 6px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: #5a5a5a;
+}
+
 /* ---------- Foco visível para teclado / caneta ---------- */
 button:focus-visible {
   outline: 5px solid #0B57D0;
@@ -299,12 +428,39 @@ button:focus-visible {
 }
 
 /* ---------- Telas maiores ---------- */
-@media (min-width: 390px) { .bolas { --bolha: 60px; } }
+@media (min-width: 390px) {
+  .bolas { --bolha: 60px; }
+  .valor-card { font-size: 25px; }
+  .dia-semana { font-size: 19px; }
+}
 @media (min-width: 460px) {
   .bolas { --bolha: 64px; }
   .bolas.c6 { grid-template-columns: repeat(6, var(--bolha)); }
+  .valor-card { font-size: 30px; }
+  .dia-semana { font-size: 21px; }
 }
 @media (min-width: 560px) { .bolas.c7 { grid-template-columns: repeat(7, var(--bolha)); } }
+
+/* Aparelho estreito (320 px): os dois cards continuam lado a lado, mas a data
+   de dez caracteres precisa caber sem quebrar em duas linhas nem estourar.
+   Medido: 20 px pedem 109 contra os 114 livres; 22 px (120) ainda quebravam. */
+@media (max-width: 359px) {
+  .card-concurso { padding: 12px 10px 14px; }
+  .valor-card { font-size: 20px; }
+  .rotulo-card { font-size: 14px; letter-spacing: 0; }
+  .dia-semana { font-size: 15px; }
+  .seta { font-size: 17px; }
+  /* A faixa de 320 px deixava 142 px ao título: "+MILIONÁRIA" a 20 px pede 152
+     e "RESULTADO OFICIAL" pede 153, então os dois caíam em duas linhas. Apertar
+     a folga da faixa e a largura da pílula de voltar devolve ar ao nome — a
+     altura de toque de 48 px não se mexe, só o lado de dentro da pílula. */
+  .faixa-jogo { padding-left: 10px; padding-right: 10px; gap: 10px; }
+  .botao-voltar { font-size: 17px; padding: 0 12px; }
+  /* "RESULTADO OFICIAL" a 15 px com espaçamento de 1,4 pede 177 contra os 167 do
+     título: duas linhas dentro da faixa. A 14 px com 1,0 são 160 medidos, uma
+     linha só, e a palavra continua grande o bastante para ler de longe. */
+  .subtitulo-jogo { font-size: 14px; letter-spacing: 1px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .giro { animation: none; border-top-color: #666666; }

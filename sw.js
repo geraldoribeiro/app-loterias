@@ -6,7 +6,7 @@
    sorteio e já ficam guardados no localStorage por concurso.
    ========================================================================== */
 
-var CACHE = 'resultados-loterias-v2';
+var CACHE = 'resultados-loterias-v3';
 var CASCA = [
   './',
   './index.html',
