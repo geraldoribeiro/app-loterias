@@ -1,0 +1,44 @@
+megasena       caixa         649 ms  HTTP 200  cors=*  concurso=3097
+megasena       principal     526 ms  HTTP 200  cors=*  concurso=3097
+megasena       alternativ    706 ms  HTTP 200  cors=-  concurso=3097
+
+lotofacil      caixa         146 ms  HTTP 200  cors=*  concurso=3852
+lotofacil      principal     151 ms  HTTP 200  cors=*  concurso=3851
+lotofacil      alternativ    201 ms  HTTP 200  cors=-  concurso=3852
+
+quina          caixa         141 ms  HTTP 200  cors=*  concurso=7184
+quina          principal     151 ms  HTTP 200  cors=*  concurso=7183
+quina          alternativ    182 ms  HTTP 200  cors=-  concurso=7184
+
+lotomania      caixa         139 ms  HTTP 200  cors=*  concurso=3010
+lotomania      principal     150 ms  HTTP 200  cors=*  concurso=3009
+lotomania      alternativ    212 ms  HTTP 200  cors=-  concurso=3010
+
+timemania      caixa         141 ms  HTTP 200  cors=*  concurso=2479
+timemania      principal     150 ms  HTTP 200  cors=*  concurso=2479
+timemania      alternativ    211 ms  HTTP 200  cors=-  concurso=2479
+
+duplasena      caixa         143 ms  HTTP 200  cors=*  concurso=3043
+duplasena      principal     150 ms  HTTP 200  cors=*  concurso=3042
+duplasena      alternativ    172 ms  HTTP 429  cors=-  concurso=null
+
+diadesorte     caixa         142 ms  HTTP 200  cors=*  concurso=1370
+diadesorte     principal     151 ms  HTTP 200  cors=*  concurso=1369
+diadesorte     alternativ    248 ms  HTTP 429  cors=-  concurso=null
+
+supersete      caixa         246 ms  HTTP 500  cors=*  concurso=undefined
+supersete      principal     150 ms  HTTP 200  cors=*  concurso=932
+supersete      alternativ    168 ms  HTTP 429  cors=-  concurso=null
+
+maismilionaria caixa         462 ms  HTTP 200  cors=*  concurso=415
+maismilionaria principal     150 ms  HTTP 200  cors=*  concurso=414
+maismilionaria alternativ    219 ms  HTTP 429  cors=-  concurso=null
+
+=== tempo por fonte (ms) ===
+caixa       mediana=143  pior=649  todos=139,141,141,142,143,146,246,462,649
+principal   mediana=150  pior=526  todos=150,150,150,150,150,151,151,151,526
+alternativ  mediana=211  pior=706  todos=168,172,182,201,211,212,219,248,706
+
+=== cabecalho access-control-allow-origin com Origin de navegador ===
+caixa -> *   (9 respostas)
+principal -> *   (9 respostas)

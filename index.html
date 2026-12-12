@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resultados Loterias</title>
+<meta name="description" content="Resultado das loterias da Caixa com letra grande, alto contraste e tela cheia.">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Loterias">
+<meta name="application-name" content="Loterias">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <h1 class="marca">RESULTADOS LOTERIAS</h1>
+</header>
+
+<main class="conteudo">
+
+  <!-- TELA 1 -->
+  <section id="tela-home" aria-labelledby="titulo-home">
+    <p class="ajuda" id="titulo-home">TOQUE NO NOME DO JOGO PARA VER O ÚLTIMO RESULTADO</p>
+    <div class="cartoes" id="cartoes"></div>
+  </section>
+
+  <!-- TELA 2 -->
+  <section id="tela-jogo" hidden aria-labelledby="nome-jogo">
+    <button type="button" class="botao-voltar" id="btn-voltar">&#8592; VOLTAR</button>
+
+    <h2 class="nome-jogo" id="nome-jogo"></h2>
+
+    <div class="cabecalho-concurso">
+      <p class="numero-concurso" id="numero-concurso"></p>
+      <p class="data-concurso" id="data-concurso"></p>
+    </div>
+
+    <div class="fila-setas">
+      <button type="button" class="seta" id="btn-anterior">&#9664; ANTERIOR</button>
+      <button type="button" class="seta" id="btn-proximo">PRÓXIMO &#9654;</button>
+    </div>
+
+    <p class="aviso" id="aviso-estado" role="status" aria-live="polite" hidden></p>
+
+    <div id="palco"></div>
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

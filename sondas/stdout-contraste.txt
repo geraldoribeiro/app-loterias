@@ -1,0 +1,17 @@
+=== CORES DOS JOGOS (card e bolinha) ===
+MEGA-SENA                  #209869 / #FFFFFF  razao 3.65:1  |  passa AA grande (3:1)  |  so grande
+LOTOFACIL                  #930089 / #FFFFFF  razao 8.07:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
+QUINA                      #260085 / #FFFFFF  razao 14.78:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
+LOTOMANIA                  #F78100 / #FFFFFF  razao 2.59:1  |  NAO passa nem 3:1  |  reprovado
+TIMEMANIA                  #00FF48 / #111111  razao 13.85:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
+DUPLA SENA                 #A61324 / #FFFFFF  razao 7.66:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
+DIA DE SORTE               #CB852B / #FFFFFF  razao 3.03:1  |  passa AA grande (3:1)  |  so grande
+SUPER SETE                 #A8CF45 / #111111  razao 10.50:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
++MILIONARIA                #2E3078 / #FFFFFF  razao 11.60:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
+
+=== FIXOS DO APP ===
+cabecalho / faixa concurso #111111 / #FFFFFF  razao 18.88:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
+texto da pagina            #FFFFFF / #111111  razao 18.88:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
+ajuda e rotulo de coluna   #FFFFFF / #3A3A3A  razao 11.37:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)
+seta desabilitada          #D4D4D4 / #7A7A7A  razao 2.90:1  |  NAO passa nem 3:1  |  reprovado
+LOTOMANIA com letra preta  #F78100 / #111111  razao 7.28:1  |  passa AA grande (3:1)  |  passa AA normal (4,5:1)

@@ -1,0 +1,65 @@
+medido em 2026-12-12T13:24:29.823Z (UTC)
+
+=== (a) SEM NUMERO: o que cada fonte chama de ultimo ===
+megasena       | caixa      HTTP 200 cors=-  concurso=3097 data=10/12/2026 dezenas=6 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=3097 data=10/12/2026 dezenas=6
+               | alternativ HTTP 200 cors=-  concurso=3097 data=10/12/2026 dezenas=6 ultimo=true
+lotofacil      | caixa      HTTP 200 cors=-  concurso=3852 data=11/12/2026 dezenas=15 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=3851 data=10/12/2026 dezenas=15
+               | alternativ HTTP 200 cors=-  concurso=3852 data=11/12/2026 dezenas=15 ultimo=true
+quina          | caixa      HTTP 200 cors=-  concurso=7184 data=11/12/2026 dezenas=5 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=7183 data=10/12/2026 dezenas=5
+               | alternativ HTTP 200 cors=-  concurso=7184 data=11/12/2026 dezenas=5 ultimo=true
+lotomania      | caixa      HTTP 200 cors=-  concurso=3010 data=11/12/2026 dezenas=20 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=3009 data=09/12/2026 dezenas=20
+               | alternativ HTTP 200 cors=-  concurso=3010 data=11/12/2026 dezenas=20 ultimo=true
+timemania      | caixa      HTTP 200 cors=-  concurso=2479 data=10/12/2026 dezenas=7 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=2479 data=10/12/2026 dezenas=7
+               | alternativ HTTP 200 cors=-  concurso=2479 data=10/12/2026 dezenas=7 ultimo=true
+duplasena      | caixa      HTTP 200 cors=-  concurso=3043 data=11/12/2026 dezenas=6 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=3042 data=09/12/2026 dezenas=12
+               | alternativ HTTP 429 nao-e-json
+diadesorte     | caixa      HTTP 200 cors=-  concurso=1370 data=11/12/2026 dezenas=7 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=1369 data=10/12/2026 dezenas=7
+               | alternativ HTTP 429 nao-e-json
+supersete      | caixa      HTTP 500 cors=-  concurso=undefined data= dezenas=0
+               | principal  HTTP 200 cors=-  concurso=932 data=09/12/2026 dezenas=7
+               | alternativ HTTP 429 nao-e-json
+maismilionaria | caixa      HTTP 200 cors=-  concurso=415 data=11/12/2026 dezenas=6 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=414 data=09/12/2026 dezenas=6
+               | alternativ HTTP 429 nao-e-json
+
+=== (b) NUMERO PEDIDO = (ultimo da caixa - 1) ===
+megasena       pedido=3096
+               | caixa      HTTP 200 cors=-  concurso=3096 data=08/12/2026 dezenas=6 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=3096 data=08/12/2026 dezenas=6
+               | alternativ HTTP 429 nao-e-json
+lotofacil      pedido=3851
+               | caixa      HTTP 200 cors=-  concurso=3851 data=10/12/2026 dezenas=15 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=3851 data=10/12/2026 dezenas=15
+               | alternativ HTTP 429 nao-e-json
+quina          pedido=7183
+               | caixa      HTTP 200 cors=-  concurso=7183 data=10/12/2026 dezenas=5 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=7183 data=10/12/2026 dezenas=5
+               | alternativ HTTP 429 nao-e-json
+lotomania      pedido=3009
+               | caixa      HTTP 200 cors=-  concurso=3009 data=09/12/2026 dezenas=20 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=3009 data=09/12/2026 dezenas=20
+               | alternativ HTTP 429 nao-e-json
+timemania      pedido=2478
+               | caixa      HTTP 200 cors=-  concurso=2478 data=08/12/2026 dezenas=7 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=2478 data=08/12/2026 dezenas=7
+               | alternativ HTTP 429 nao-e-json
+duplasena      pedido=3042
+               | caixa      HTTP 200 cors=-  concurso=3042 data=09/12/2026 dezenas=6 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=3042 data=09/12/2026 dezenas=12
+               | alternativ HTTP 429 nao-e-json
+diadesorte     pedido=1369
+               | caixa      HTTP 200 cors=-  concurso=1369 data=10/12/2026 dezenas=7 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=1369 data=10/12/2026 dezenas=7
+               | alternativ HTTP 429 nao-e-json
+supersete      | a caixa nao deu numero base, pulando
+maismilionaria pedido=414
+               | caixa      HTTP 200 cors=-  concurso=414 data=09/12/2026 dezenas=6 ultimo=true
+               | principal  HTTP 200 cors=-  concurso=414 data=09/12/2026 dezenas=6
+               | alternativ HTTP 429 nao-e-json

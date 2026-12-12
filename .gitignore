@@ -1,0 +1,13 @@
+# Arquivos que o próprio sistema cria e que não são do app
+.DS_Store
+Thumbs.db
+
+# Pastas temporárias de editor
+.vs/
+.idea/
+.vscode/
+*.swp
+*~
+
+# Dependências (este app não usa nenhuma, mas se alguém rodar um npm aqui, não sobe)
+node_modules/
